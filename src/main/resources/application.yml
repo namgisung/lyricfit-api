@@ -1,0 +1,50 @@
+server:
+  port: ${PORT:8080}          # Render/Railway 는 PORT 를 주입한다. 하드코딩 금지.
+  compression:
+    enabled: true
+  shutdown: graceful
+
+spring:
+  application:
+    name: lyricfit-api
+  mvc:
+    async:
+      request-timeout: 180000  # SSE 가 30초에 끊기지 않도록 (기본값이 짧다)
+  threads:
+    virtual:
+      enabled: true            # Java 21 가상 스레드. LLM 대기가 길어도 스레드가 안 마른다.
+  jackson:
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha       # 메서드 알파벳순
+    tags-sorter: alpha
+    display-request-duration: true # 응답 시간 표시 — 실시간 카운터 성능 볼 때 유용
+  api-docs:
+    path: /v3/api-docs
+  # 배포 환경에서 문서를 감추고 싶으면 아래를 false 로
+  # api-docs.enabled: false
+
+lyricfit:
+  cors:
+    # 배포 시 실제 프론트 도메인으로 교체. "*" 쓰지 말 것.
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+  mock:
+    engine: ${MOCK_ENGINE:true}      # BE1 구현 붙으면 false
+    pipeline: ${MOCK_PIPELINE:true}  # BE2 구현 붙으면 false
+
+logging:
+  level:
+    com.lyricfit.api: INFO
