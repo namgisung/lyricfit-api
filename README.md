@@ -144,5 +144,4 @@ List<Candidate> generateAlternatives(AlternativesRequest req);
 
 1. 레이트 리밋 필터 (Bucket4j 또는 간단한 인메모리 카운터)
 2. 요청 ID + 지연시간 로깅 (LLM 호출이 느린 건지 엔진이 느린 건지 구분되어야 함)
-3. `springdoc-openapi` 붙여서 `/swagger-ui.html` 노출 → 프론트가 계약 문서 대신 보게
-4. GitHub Actions → 배포 자동화
+3. GitHub Actions → 배포 자동화
